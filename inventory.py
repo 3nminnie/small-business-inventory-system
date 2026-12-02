@@ -203,6 +203,9 @@ def update_product(products):
     while True:
         new_price = input("Selling Price [RM" + str(p["selling_price"]) + "]: ").strip()
         if new_price == "":
+            if p["selling_price"] < p["cost_price"]:
+                print("Error. Current selling price is lower than cost price. Please enter a new selling price.")
+                continue
             break
         try:
             value = float(new_price)

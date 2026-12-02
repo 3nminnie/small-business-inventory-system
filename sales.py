@@ -119,17 +119,17 @@ def record_sale(products, sales_history):
         return
 
     subtotal = 0.0
-    gross_profit = 0.0
+    total_cost = 0.0
     for item in cart:
         subtotal += item['quantity'] * item['unit_price']
-        gross_profit += (item['unit_price'] - item['unit_cost']) * item['quantity']
+        total_cost += item['quantity'] * item['unit_cost']
 
     subtotal = round(subtotal, 2)
     discount = round(calculate_discount(subtotal), 2)
     after_discount = round(subtotal - discount, 2)
     tax = round(calculate_tax(after_discount), 2)
     total = round(after_discount + tax, 2)
-    gross_profit = round(gross_profit, 2)
+    gross_profit = round(after_discount - total_cost, 2)
 
     sale_id = "S" + str(len(sales_history) + 1).zfill(3)
 
